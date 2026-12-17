@@ -103,13 +103,41 @@ conocimiento**: qué temas hay, cómo se relacionan y qué notas son centrales.
   ordenador también tenga el mapa; si pesan mucho, no los subas y regenéralo allí.
 - Úsalo para orientarte, no para sustituir a las notas: la verdad está en las notas.
 
-## 5 · En otro ordenador
+## 5 · Varios dispositivos: mismo cerebro, mismas skills, mismas conexiones
 
-1. Conéctate a GitHub con la cuenta del usuario y clona `mi-cerebro`.
-2. Instala sus skills copiando las carpetas de `skills/` a la carpeta de skills de su asistente (en Claude Code,
-   `~/.claude/skills/`) o súbelas como ZIP en la app.
+Explícale al usuario que hay tres cosas distintas:
+- **Lo que viaja con su cuenta de Claude:** si entra con el mismo correo en todos los dispositivos, le siguen las
+  skills subidas en la app, los Proyectos y los conectores de la app (Google Drive, Calendar…).
+- **Lo que viaja por GitHub (`mi-cerebro`):** las notas, sus reglas, las skills de Claude Code (que viven en cada
+  ordenador, en `~/.claude/skills/`), el mapa de Graphify y `conexiones.md`.
+- **Lo que se hace una vez en cada ordenador:** instalar git, Claude Code y Graphify; iniciar sesión en cada servicio
+  (GitHub, Vercel…); y poner las claves. Las claves nunca van en el repositorio: se ponen en cada ordenador o se
+  guardan en su gestor de contraseñas.
+
+**En el ordenador principal**, además del montaje del apartado 1:
+1. Copia a `skills/` todas sus skills de Claude Code y apunta en `conexiones.md` qué skills tiene subidas en la app.
+2. `conexiones.md` con todo lo conectado (conectores de la app y lo que usa Claude Code) y cómo se conecta cada uno:
+   solo nombres y pasos, nunca claves.
+3. Un `.gitignore` que deje fuera `.env`, claves, archivos de clientes, exportaciones y copias de bases de datos.
+4. Añade a sus instrucciones permanentes (`CLAUDE.md`) las reglas del apartado 2 (al empezar) y 3 (al terminar).
+5. Al final, dale el texto exacto para pegar en el segundo ordenador.
+
+**En otro ordenador:**
+1. Comprueba git, Claude Code y que está en la **misma cuenta de Claude**. Si falta algo, guíale.
+2. Inicia sesión en GitHub y clona `mi-cerebro`.
 3. Lee `00-INICIO.md`, `hot.md` e `index.md`.
-4. Mira `conexiones.md` y dile qué conexiones le faltan en este ordenador. No las actives sin preguntarle.
+4. Instala sus skills copiando las carpetas de `skills/` a `~/.claude/skills/` y comprueba que aparecen.
+5. Instala Graphify con su guía oficial.
+6. Añade a su `CLAUDE.md` las mismas reglas que en el principal.
+7. Recorre `conexiones.md` y dile, una por una, qué le falta en este ordenador y cómo activarlo. No actives nada sin
+   su sí; las claves las pone él.
+8. Termina con un resumen: qué está ya igual y qué falta.
+
+**En el móvil:** con la misma cuenta tiene sus skills de la app, Proyectos y conectores. Para que lea el cerebro,
+conector de GitHub (o los archivos clave en un Proyecto). Desde el móvil se consulta; se mantiene desde el ordenador.
+
+**Si hay un conflicto** (se trabajó en dos ordenadores sin traer lo último): explícale qué ha pasado en palabras
+sencillas y propón cómo juntar las dos versiones sin perder nada. Nunca descartes cambios sin su OK.
 
 ## 6 · Mantenimiento (cuando lo pida, o una vez al mes)
 

@@ -12,7 +12,7 @@
         "./segundo-cerebro"
       ],
       "description": "Segundo cerebro de tu negocio en un repositorio privado de GitHub, con mapa de conocimiento de Graphify.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productividad",
       "tags": ["segundo-cerebro", "github", "graphify", "espanol"]
     }

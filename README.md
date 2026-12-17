@@ -51,6 +51,16 @@ Y cuando quieras el mapa:
 
 > Pasa Graphify por mi cerebro y explícame en cinco líneas qué ha encontrado.
 
+## Varios dispositivos
+
+La skill incluye el manual para tener **el mismo cerebro, las mismas skills y las mismas conexiones** en todos tus
+ordenadores: misma cuenta de Claude en todos, el repositorio «mi-cerebro» para lo que vive en cada ordenador
+(skills de Claude Code, notas, mapa de Graphify y lista de conexiones) y lo que hay que hacer una vez en cada uno
+(instalar, iniciar sesión, poner las claves). Pídeselo así:
+
+> Usa la skill segundo-cerebro. Quiero el mismo cerebro, skills y conexiones en todos mis ordenadores. Este es el
+> principal: déjalo listo y dame el texto para pegar en el segundo.
+
 ## Importante
 
 - El repositorio tiene que ser **privado**.
