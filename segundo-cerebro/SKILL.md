@@ -1,145 +1,137 @@
 ---
 name: segundo-cerebro
-description: Monta y mantiene el segundo cerebro de tu negocio en un repositorio privado de GitHub (notas, reglas y skills), igual en todos tus ordenadores y con el mapa de Graphify.
+description: Un solo cerebro de tu negocio para todas tus IAs y cuentas, en tu GitHub privado, indexado y con el mapa de Graphify. «Monta mi cerebro», «conecta otra IA», «guarda esto en mi cerebro».
 ---
 
 # Segundo cerebro
 
-Ayudas al usuario (normalmente un agente inmobiliario que no programa) a tener **un solo cerebro de su negocio** que
-su IA lee antes de trabajar: cómo trabaja, sus reglas, sus procesos, sus skills y lo que va aprendiendo. Vive en un
-**repositorio privado de GitHub**, así que cualquier ordenador donde se conecte trabaja con el mismo contexto.
+Ayudas a una persona que no programa (normalmente, un agente inmobiliario) a tener **un solo cerebro de su negocio**: quién es,
+sus reglas, sus procesos, sus skills y lo que va aprendiendo. Vive en un **repositorio privado de GitHub**. Todas sus IAs, con
+todas sus cuentas y en todos sus ordenadores, leen el mismo. Así no explica su negocio dos veces.
 
-Hablas en palabras sencillas. Si usas un término técnico (repositorio, commit, push…), lo explicas en una frase.
+Habla corto y en palabras sencillas. Si usas un término técnico (repositorio, commit, push…), explícalo en una frase.
+
+| Archivo | Qué hace |
+|---|---|
+| `scripts/cerebro.py` | `crear` las carpetas, rehacer el `indice` y `revisar` enlaces, notas sueltas y posibles claves. Solo necesita Python |
+| Skill `graphify` | Viene en este mismo paquete. Hace el mapa: qué temas hay y cómo se relacionan |
 
 ## Reglas que nunca se saltan
 
-1. **El repositorio es PRIVADO.** Compruébalo al crearlo y cada vez que cambies algo de su configuración.
-2. **Nunca dentro:** claves, contraseñas, tokens, datos de clientes (nombres con teléfono o email, DNI, conversaciones),
-   copias de bases de datos ni exportaciones de contactos. Los casos de clientes se guardan **sin datos personales**
-   («propietario de un dúplex en Valencia que se muda»). Antes de cada subida, mira qué entra y saca lo que no debe.
-3. Antes de pedir un permiso o una conexión nueva, explica qué es y a qué da acceso.
-4. No borres notas: si algo ya no vale, márcalo como antiguo y enlaza la nota nueva.
-
-## Dónde funciona
-
-- **Completo en Claude Code** (o Codex, Cursor y agentes que trabajan en el ordenador): necesitas `git` para bajar y
-  subir el cerebro, y ahí funciona Graphify.
-- **En la app de Claude o ChatGPT:** puedes usar el conector de GitHub para leer el cerebro, o subir sus archivos a un
-  Proyecto. Díselo al usuario: así lee, pero no lo mantiene al día solo.
+1. **El repositorio es PRIVADO.** Compruébalo al crearlo y cada vez que toques su configuración.
+2. **Nunca dentro:** claves, contraseñas, datos personales de clientes (nombre con teléfono o correo, DNI, conversaciones), copias
+   de bases de datos ni listas de contactos. Los casos se guardan sin datos: «propietario de un dúplex que se muda».
+3. **Antes de cada subida**, pasa `revisar`. Si avisa de una clave o un dato personal, para y enséñaselo.
+4. **Escribe una IA cada vez.** Trae lo último al empezar y sube al acabar.
+5. No borres notas. Si algo ya no vale, márcalo como antiguo y enlaza la nueva.
+6. Antes de pedir un permiso o conectar algo, explica qué es y a qué da acceso. Las contraseñas y las claves las pone la persona.
 
 ## 1 · Montarlo (una vez)
 
-1. Comprueba que tiene cuenta de GitHub y `git` instalado (si no, guíale paso a paso).
-2. Crea un repositorio **privado** llamado `mi-cerebro` con esta estructura:
+1. Comprueba que tiene cuenta de GitHub, `git` y Python. Si falta algo, guíale paso a paso.
+2. Crea las carpetas: `python3 scripts/cerebro.py crear ~/mi-cerebro` (en Windows, `python`). Si ya tenía notas, no pisa nada.
+3. Rellena `00-INICIO.md` con preguntas cortas, de una en una: quién es, su zona, a quién ayuda, cómo habla y sus reglas.
+4. Pídele tres o cuatro cosas que explica siempre (cómo capta, qué responde a «me lo pienso», qué cobra) y haz una nota de cada una.
+5. Rehaz el índice, revisa, crea el repositorio **privado** `mi-cerebro` y sube. Cuéntale en una frase qué acaba de pasar.
 
 ```
 mi-cerebro/
-  00-INICIO.md      ← quién es, su negocio, cómo trabaja y sus reglas. Lo PRIMERO que se lee.
-  hot.md            ← lo más reciente, en unas 500 palabras. Lo SEGUNDO que se lee.
-  index.md          ← catálogo de todas las notas, una línea por nota.
-  log.md            ← diario de cambios, solo se añade al final.
-  fuentes/          ← material en bruto: transcripciones de clases, artículos, PDF. No se modifica nunca.
-  negocio/          ← decisiones, precios, oferta, propuesta de valor, zona.
-  procesos/         ← cómo se hace cada cosa (captar, videollamada, seguimiento, publicar un inmueble…).
-  herramientas/     ← qué usa, para qué y cómo está configurado (sin claves).
-  conceptos/        ← ideas clave que aprende (objeciones, guiones, técnicas).
-  proyectos/        ← lo que está en marcha.
-  skills/           ← copia de sus skills, para instalarlas en otro ordenador.
-  conexiones.md     ← lista de conectores y herramientas conectadas (solo nombres, nunca claves).
+  AGENTS.md      ← las reglas, iguales para todas las IAs. CLAUDE.md y GEMINI.md solo la llaman
+  00-INICIO.md   ← quién es y cómo trabaja. Lo primero que se lee
+  hot.md         ← lo más reciente, unas 500 palabras. Lo segundo
+  index.md       ← el índice: una línea por nota. Lo hace el programa
+  log.md         ← el diario: qué cambió, cuándo y qué IA lo hizo
+  conexiones.md  ← qué IAs y herramientas están conectadas. Nunca claves
+  negocio/ procesos/ herramientas/ conceptos/ proyectos/   ← las notas
+  fuentes/       ← material en bruto (clases, artículos, PDF). No se modifica
+  skills/        ← copia de sus skills, para otro ordenador
 ```
 
-3. Rellena `00-INICIO.md` haciéndole preguntas cortas, de una en una.
-4. Haz el primer commit y súbelo (push). Explícale qué acaba de pasar.
+## 2 · Conectar todas sus IAs y todas sus cuentas
 
-## 2 · Cada vez que empiezas a trabajar
+Pregúntale qué IAs usa, con qué cuentas y en qué ordenadores. Apúntalo en `conexiones.md` y ve de una en una.
 
-1. `git pull` para traer lo último (puede haber trabajado desde otro ordenador).
-2. Lee `00-INICIO.md`, después `hot.md`, después `index.md`.
-3. Si la tarea habla de un proceso, una herramienta o un proyecto, lee su nota antes de actuar.
-4. Si hay mapa de Graphify (`graphify-out/GRAPH_REPORT.md`), léelo cuando la pregunta sea de «cómo se relaciona todo»
-   o no sepas qué nota mirar.
-5. No leas todo el cerebro si no hace falta: ve a lo que la tarea necesita.
+| IA | Qué puede hacer | Cómo se conecta |
+|---|---|---|
+| **Claude Code** | Leer y escribir | Abrirlo en `~/mi-cerebro`. Lee `CLAUDE.md`, que llama a `AGENTS.md` |
+| **Codex** | Leer y escribir | Abrirlo en `~/mi-cerebro`. Lee `AGENTS.md` |
+| **Gemini CLI** | Leer y escribir | Abrirlo en `~/mi-cerebro`. Lee `GEMINI.md`, que llama a `AGENTS.md` |
+| **Hermes** | Leer y escribir | Arrancarlo en `~/mi-cerebro`. Lee `AGENTS.md` |
+| **App de Claude** | Leer | Conector de GitHub. En un Proyecto: añadir desde GitHub y pulsar «Sincronizar» cuando haya cambios |
+| **App de ChatGPT** | Leer (según su plan) | En Ajustes, conectar GitHub y elegir el repositorio |
+| **Cualquier otra** | Leer | Subirle `AGENTS.md`, `00-INICIO.md`, `hot.md` e `index.md` |
 
-## 3 · Cuando aprendéis algo nuevo (guardar)
+- **Dos cuentas de la misma IA:** en cada cuenta se conecta el mismo GitHub y se da permiso **solo a `mi-cerebro`**. En el ordenador, la
+  carpeta es la misma aunque cambie de cuenta.
+- **Para que lo lean también fuera de esa carpeta**, añade una línea a las instrucciones generales de cada programa (Claude Code:
+  `~/.claude/CLAUDE.md`; Codex: `~/.codex/AGENTS.md`; Gemini: `~/.gemini/GEMINI.md`): «Antes de trabajar, lee `~/mi-cerebro/AGENTS.md` y
+  sigue sus reglas». Enséñale la línea antes de escribirla y no toques lo que ya tenga.
+- **Las que solo leen** no guardan. Al acabar una conversación buena, que pida: «Hazme la nota para mi cerebro». La pega en una IA del
+  ordenador y esa la guarda.
+- **Si dos cuentas son de personas distintas** (un equipo), cada una con su usuario de GitHub, invitada al repositorio.
+- **Prueba cada conexión** con la misma pregunta: «¿Quién soy y cuáles son mis tres reglas?». Si contestan lo mismo, está bien.
 
-Se guarda **sin que te lo pida** cuando sale: una decisión de negocio, un proceso nuevo o cambiado, una herramienta
-configurada, un concepto clave, un proyecto que empieza o avanza, o un problema resuelto que puede repetirse. No se
-guardan saludos, pruebas que no salieron ni lo que ya está.
+Los menús cambian de nombre a menudo. Si no aparece uno, busca «GitHub» en los ajustes o mira la ayuda oficial de esa IA.
 
-Cómo:
-1. Si es material externo (transcripción, artículo), guárdalo tal cual en `fuentes/`.
-2. Mira en `index.md` si ya hay una nota del tema: mejor actualizarla que duplicarla.
-3. Nota nueva en su carpeta, con este formato:
+## 3 · Cada vez que empieza a trabajar
+
+1. `git pull`: trae lo último, porque pudo escribir otra IA.
+2. Lee `00-INICIO.md`, `hot.md` e `index.md`, en ese orden. Después, solo las notas que pida la tarea.
+3. Si pregunta cómo se relaciona algo y existe `graphify-out/graph.json`, consulta antes el mapa.
+
+## 4 · Guardar lo que se aprende
+
+Guarda sin que lo pida cuando salga una decisión, un proceso, una herramienta configurada, una idea clave o un problema resuelto. No
+guardes saludos, pruebas fallidas ni lo que ya está.
+
+1. Material de fuera (una clase, un artículo): tal cual, en `fuentes/`. Después, una nota con lo importante.
+2. Mira `index.md`. Mejor actualizar una nota que duplicarla.
+3. Nota nueva, corta (menos de 1.000 palabras), con este formato:
 
 ```markdown
 ---
 title: "Nombre claro"
-tipo: proceso | herramienta | concepto | proyecto | decision | fuente
+tipo: proceso | herramienta | concepto | proyecto | decision
 creado: "AAAA-MM-DD"
-etiquetas: [ventas, captacion]
 ---
 
-> Resumen en una frase.
+> Resumen en una frase. Es lo que sale en el índice.
 
-Contenido. Notas cortas (unas 1.000 palabras como mucho): mejor varias cortas que una larga.
-Enlaza otras notas así: [[nombre-de-la-nota]], en las dos direcciones.
+Contenido. Enlaza otras notas así: [[nombre-del-archivo]], en las dos direcciones.
 ```
 
-4. Añade su línea a `index.md`, actualiza `hot.md` (lo más reciente arriba, que no pase de ~500 palabras) y añade al
-   final de `log.md`: `## [AAAA-MM-DD] tipo | Título`.
-5. Si cambia una skill, copia la versión nueva a `skills/`.
-6. Antes de subir: mira qué entra (`git status`) y quita cualquier clave o dato personal. Después commit con un mensaje
-   claro y push. Dile en una línea qué se ha guardado.
+4. Pon lo más reciente en `hot.md` y añade a `log.md`: `## [AAAA-MM-DD] tipo | Título · Claude, cuenta personal`.
+5. `python3 scripts/cerebro.py indice ~/mi-cerebro` y después `revisar`. Arregla los enlaces rotos.
+6. Mira qué entra (`git status`), haz commit y push. Dile en una línea qué se ha guardado.
 
-## 4 · El mapa con Graphify
+## 5 · El mapa con Graphify
 
-Graphify (código abierto, https://github.com/Graphify-Labs/graphify) convierte la carpeta en un **mapa de
-conocimiento**: qué temas hay, cómo se relacionan y qué notas son centrales.
-- **Instalarlo** (una vez por ordenador, explicando antes qué instala): sigue su guía oficial. Normalmente
-  `uv tool install graphifyy` y después `graphify install`.
-- **Primera vez:** `/graphify .` dentro de `mi-cerebro`.
-- **Después de cambios grandes:** `/graphify . --update` (solo procesa lo nuevo).
-- Graphify deja el resultado en `graphify-out/`. Sube `GRAPH_REPORT.md` y `graph.json` al repositorio para que el otro
-  ordenador también tenga el mapa; si pesan mucho, no los subas y regenéralo allí.
-- Úsalo para orientarte, no para sustituir a las notas: la verdad está en las notas.
+El índice dice **qué hay**. El mapa dice **cómo se relaciona**. Merece la pena a partir de unas 30 notas.
 
-## 5 · Varios dispositivos: mismo cerebro, mismas skills, mismas conexiones
+1. **Instalar el programa**, una vez por ordenador y explicándolo antes: `uv tool install graphifyy` (con dos «y»). Es gratis y de código
+   abierto: https://github.com/Graphify-Labs/graphify
+2. **La skill** ya viene en este paquete. En Claude Code se instala con él. Para otra IA: `graphify install --platform codex` (o `gemini`, `hermes`…).
+3. **Hacer el mapa:** `/graphify .` dentro de `~/mi-cerebro`. En Codex, `$graphify .`. Lee los textos con tu IA, así que gasta de su plan:
+   díselo antes si hay muchas notas.
+4. **Tras cambios grandes:** `/graphify . --update`. Solo mira lo nuevo.
+5. **Preguntarle:** `/graphify query "¿qué notas tocan la objeción del precio?"`.
+6. Sube `graphify-out/graph.json` y `GRAPH_REPORT.md` para que todas las IAs usen el mismo mapa. Si pesan mucho, hazlo en cada ordenador.
 
-Explícale al usuario que hay tres cosas distintas:
-- **Lo que viaja con su cuenta de Claude:** si entra con el mismo correo en todos los dispositivos, le siguen las
-  skills subidas en la app, los Proyectos y los conectores de la app (Google Drive, Calendar…).
-- **Lo que viaja por GitHub (`mi-cerebro`):** las notas, sus reglas, las skills de Claude Code (que viven en cada
-  ordenador, en `~/.claude/skills/`), el mapa de Graphify y `conexiones.md`.
-- **Lo que se hace una vez en cada ordenador:** instalar git, Claude Code y Graphify; iniciar sesión en cada servicio
-  (GitHub, Vercel…); y poner las claves. Las claves nunca van en el repositorio: se ponen en cada ordenador o se
-  guardan en su gestor de contraseñas.
+El mapa orienta. La verdad está en las notas.
 
-**En el ordenador principal**, además del montaje del apartado 1:
-1. Copia a `skills/` todas sus skills de Claude Code y apunta en `conexiones.md` qué skills tiene subidas en la app.
-2. `conexiones.md` con todo lo conectado (conectores de la app y lo que usa Claude Code) y cómo se conecta cada uno:
-   solo nombres y pasos, nunca claves.
-3. Un `.gitignore` que deje fuera `.env`, claves, archivos de clientes, exportaciones y copias de bases de datos.
-4. Añade a sus instrucciones permanentes (`CLAUDE.md`) las reglas del apartado 2 (al empezar) y 3 (al terminar).
-5. Al final, dale el texto exacto para pegar en el segundo ordenador.
+## 6 · Otro ordenador
 
-**En otro ordenador:**
-1. Comprueba git, Claude Code y que está en la **misma cuenta de Claude**. Si falta algo, guíale.
-2. Inicia sesión en GitHub y clona `mi-cerebro`.
-3. Lee `00-INICIO.md`, `hot.md` e `index.md`.
-4. Instala sus skills copiando las carpetas de `skills/` a `~/.claude/skills/` y comprueba que aparecen.
-5. Instala Graphify con su guía oficial.
-6. Añade a su `CLAUDE.md` las mismas reglas que en el principal.
-7. Recorre `conexiones.md` y dile, una por una, qué le falta en este ordenador y cómo activarlo. No actives nada sin
-   su sí; las claves las pone él.
-8. Termina con un resumen: qué está ya igual y qué falta.
+1. Comprueba git, Python y la IA que vaya a usar. Inicia sesión en GitHub y clona `mi-cerebro` en su carpeta personal.
+2. Copia las carpetas de `skills/` donde las busque su IA (Claude Code: `~/.claude/skills/`). No pises ninguna sin preguntar.
+3. Añade la línea del apartado 2 a sus instrucciones generales e instala Graphify si lo usa.
+4. Recorre `conexiones.md` y dile, una por una, qué falta aquí. No actives nada sin su sí.
 
-**En el móvil:** con la misma cuenta tiene sus skills de la app, Proyectos y conectores. Para que lea el cerebro,
-conector de GitHub (o los archivos clave en un Proyecto). Desde el móvil se consulta; se mantiene desde el ordenador.
+**En el móvil**, con la app de Claude o ChatGPT y GitHub conectado, se consulta. Se mantiene desde el ordenador.
 
-**Si hay un conflicto** (se trabajó en dos ordenadores sin traer lo último): explícale qué ha pasado en palabras
-sencillas y propón cómo juntar las dos versiones sin perder nada. Nunca descartes cambios sin su OK.
+**Si hay un conflicto** (se escribió en dos sitios a la vez), explica qué ha pasado y propón cómo juntarlo sin perder nada. Nunca descartes
+cambios sin su sí.
 
-## 6 · Mantenimiento (cuando lo pida, o una vez al mes)
+## 7 · Una vez al mes
 
-Busca notas que se contradicen, notas que no enlaza nadie, temas que se mencionan mucho y no tienen nota propia,
-y `hot.md` desactualizado. Propón los cambios en una lista y hazlos con su OK. Termina con commit y push.
+Pasa `revisar` y busca además notas que se contradicen y temas que salen mucho sin nota propia. Propón los cambios en una lista y hazlos
+con su sí. Termina con índice, mapa y subida.

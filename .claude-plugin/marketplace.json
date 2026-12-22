@@ -1,6 +1,6 @@
 {
   "name": "segundo-cerebro",
-  "description": "Skill de Claude para tener un segundo cerebro de tu negocio en GitHub, igual en todos tus ordenadores, con mapa de Graphify.",
+  "description": "Un solo cerebro de tu negocio para todas tus IAs y cuentas, en tu GitHub privado, indexado y con el mapa de Graphify.",
   "owner": {
     "name": "segundo-cerebro"
   },
@@ -9,12 +9,18 @@
       "name": "segundo-cerebro",
       "source": "./",
       "skills": [
-        "./segundo-cerebro"
+        "./segundo-cerebro",
+        "./graphify"
       ],
-      "description": "Segundo cerebro de tu negocio en un repositorio privado de GitHub, con mapa de conocimiento de Graphify.",
-      "version": "1.1.0",
+      "description": "Segundo cerebro compartido por todas tus IAs, con índice y mapa de conocimiento. Incluye la skill de Graphify (Apache 2.0).",
+      "version": "1.2.0",
       "category": "productividad",
-      "tags": ["segundo-cerebro", "github", "graphify", "espanol"]
+      "tags": [
+        "segundo-cerebro",
+        "github",
+        "graphify",
+        "espanol"
+      ]
     }
   ]
 }
